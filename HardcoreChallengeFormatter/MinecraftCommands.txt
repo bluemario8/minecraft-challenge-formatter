@@ -1,0 +1,32 @@
+/scoreboard objectives add Challenges dummy
+/scoreboard objectives setdisplay sidebar Challenges
+
+/scoreboard players display name 1 Challenges {"text":"Challenge 1","color":"red"}
+/scoreboard players display numberformat 1 Challenges blank
+
+/scoreboard players display name 2 Challenges {"text":"Challenge 2","color":"green"}
+/scoreboard players display numberformat 2 Challenges blank
+
+summon falling_block ~ ~1 ~ {Time:1,BlockState:{Name:redstone_block},Passengers:[{id:falling_block,Time:1,BlockState:{Name:activator_rail},Passengers:[{id:command_block_minecart,Command:'gamerule commandBlockOutput false'},{id:command_block_minecart,Command:'scoreboard objectives add Challenges dummy'},{id:command_block_minecart,Command:'scoreboard objectives setdisplay sidebar Challenges'},
+        {id:command_block_minecart,Command:'scoreboard players display name 1 Challenges {"text":"Challenge 1","color":"red"}'},
+        {id:command_block_minecart,Command:'scoreboard players display numberformat 1 Challenges blank'},
+        {id:command_block_minecart,Command:'scoreboard players display name 2 Challenges {"text":"Challenge 2","color":"green"}'},
+        {id:command_block_minecart,Command:'scoreboard players display numberformat 2 Challenges blank'},
+
+        {id:command_block_minecart,Command:'setblock ~ ~1 ~ command_block{auto:1,Command:"fill ~ ~ ~ ~ ~-3 ~ air"}'},{id:command_block_minecart,Command:'kill @e[type=command_block_minecart,distance=..1]'}]}]}
+        
+summon falling_block ~ ~1 ~ {Time:1,BlockState:{Name:redstone_block},Passengers:[
+    {id:falling_block,Time:1,BlockState:{Name:activator_rail},Passengers:[
+        {id:command_block_minecart,Command:'gamerule commandBlockOutput false'},
+        {id:command_block_minecart,Command:'scoreboard objectives add Challenges dummy'},
+        {id:command_block_minecart,Command:'scoreboard objectives setdisplay sidebar Challenges'},
+        {id:command_block_minecart,Command:'scoreboard players display name 1 Challenges {"text":"UHC","color":"red"}'},
+        {id:command_block_minecart,Command:'scoreboard players display numberformat 1 Challenges blank'},
+        {id:command_block_minecart,Command:'scoreboard players display name 2 Challenges {"text":"No Sprinting","color":"green"}'},
+        {id:command_block_minecart,Command:'scoreboard players display numberformat 2 Challenges blank'},     
+        {id:command_block_minecart,Command:'scoreboard players display name 3 Challenges {"text":"No Water Buckets","color":"green"}'},
+        {id:command_block_minecart,Command:'scoreboard players display numberformat 3 Challenges blank'},
+        {id:command_block_minecart,Command:'setblock ~ ~1 ~ command_block{auto:1,Command:"fill ~ ~ ~ ~ ~-3 ~ air"}'},
+        {id:command_block_minecart,Command:'kill @e[type=command_block_minecart,distance=..1]'}
+    ]}
+]}
