@@ -7,17 +7,16 @@ public class CommandGenerator
     private readonly List<string> _commandList = [];
 
     /// <summary>
-    /// Adds a challenge to the challenge list
+    /// Adds a command to the command list
     /// </summary>
-    /// <param name="challenge"></param>
-    /// <param name="color">Can be either a minecraft color name or a hex code like #ff0000</param>
+    /// <param name="command">command to add to the list</param>
     public void AddCommand(string command)
     {
         _commandList.Add(command);
     }
 
     /// <summary>
-    /// Generates the command to enter into a command block to create the scoreboard and challenges
+    /// Generates the command to enter into a command block to run multiple commands
     /// </summary>
     /// <returns>Command for command block</returns>
     public string GenerateCommand()
@@ -25,9 +24,8 @@ public class CommandGenerator
         StringBuilder result = new StringBuilder(
             "summon falling_block ~ ~1 ~ {Time:1,BlockState:{Name:redstone_block},Passengers:[" +
             "{id:falling_block,Time:1,BlockState:{Name:activator_rail},Passengers:[" +
-            "{id:command_block_minecart,Command:'gamerule commandBlockOutput false'}," +
-            "{id:command_block_minecart,Command:'scoreboard objectives add Challenges dummy'}" +
-            ",{id:command_block_minecart,Command:'scoreboard objectives setdisplay sidebar Challenges'},");
+            "{id:command_block_minecart,Command:'gamerule commandBlockOutput false'},"
+            );
         
         foreach (string command in _commandList)
         {
