@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Collections.Generic;
+using System.Text;
 
 namespace MultiCommandGenerator;
 
@@ -12,7 +13,8 @@ public class CommandGenerator
     /// <param name="command">command to add to the list</param>
     public void AddCommand(string command)
     {
-        _commandList.Add(command);
+        _commandList.Add(
+            $"{{id:command_block_minecart,Command:'{command}'}},");
     }
 
     /// <summary>
