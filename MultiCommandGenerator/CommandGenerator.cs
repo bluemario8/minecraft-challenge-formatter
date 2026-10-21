@@ -10,7 +10,7 @@ public class CommandGenerator
     /// <summary>
     /// Adds a command to the command list
     /// </summary>
-    /// <param name="command">command to add to the list</param>
+    /// <param name="command">command to add to the list. Slash is not necessary</param>
     public void AddCommand(string command)
     {
         _commandList.Add(

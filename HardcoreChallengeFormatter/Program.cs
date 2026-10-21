@@ -15,9 +15,22 @@ internal static class Program
         // challengeList.AddChallenge("No Enchanting", "green");
         //
         // Console.WriteLine("\n" + challengeList.GenerateCommand() + "\n");
-        CommandGeneratorTest();
+        // CommandGeneratorTest();
+        ScoreboardGeneratorTest();
     }
 
+    private static void ScoreboardGeneratorTest()
+    {
+        var sg = new ScoreboardGenerator("Challenges");
+        
+        sg.AddTextLine("UHC", "red"); 
+        sg.AddTextLine("No Shield", "green");
+
+        string generatedCommand = sg.GenerateCommand();
+        Console.WriteLine(generatedCommand);
+        ClipboardService.SetText(generatedCommand);
+    }
+    
     private static void CommandGeneratorTest()
     {
         var cg = new CommandGenerator();
