@@ -8,20 +8,13 @@ internal static class Program
 {
     private static void Main(string[] args)
     {
-        // var challengeList = new ChallengeList();
-        //
-        // challengeList.AddChallenge("No Armor", "red");
-        // challengeList.AddChallenge("Speedrun 1H", "green");
-        // challengeList.AddChallenge("No Enchanting", "green");
-        //
-        // Console.WriteLine("\n" + challengeList.GenerateCommand() + "\n");
         // CommandGeneratorTest();
         ScoreboardGeneratorTest();
     }
 
     private static void ScoreboardGeneratorTest()
     {
-        var sg = new ScoreboardGenerator("Challenges");
+        var sg = new ScoreboardGenerator("Challenges", "chal");
         
         sg.AddTextLine("UHC", "red"); 
         sg.AddTextLine("No Shield", "green");

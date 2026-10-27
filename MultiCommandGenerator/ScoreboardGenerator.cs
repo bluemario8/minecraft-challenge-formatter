@@ -11,10 +11,18 @@ public class ScoreboardGenerator : CommandGenerator
     private readonly string _scoreboardDisplayName;
     private readonly string _scoreboardObjectiveName;
 
-    public ScoreboardGenerator(string scoreboardDisplayName = "Scoreboard")
+    public ScoreboardGenerator(string scoreboardDisplayName = "Scoreboard") :
+        this(scoreboardDisplayName, scoreboardDisplayName.ToLower().Replace(" ", "_"))
     {
-        _scoreboardDisplayName = scoreboardDisplayName.Trim();
-        _scoreboardObjectiveName = _scoreboardDisplayName.ToLower().Replace(" ", "_");
+    }
+
+    public ScoreboardGenerator(string scoreboardDisplayName, string scoreboardObjectiveName)
+    {
+        if (scoreboardObjectiveName.Contains(' '))
+            throw new ArgumentException("Scoreboard objective name cannot contain spaces");
+        
+        _scoreboardDisplayName = scoreboardDisplayName;
+        _scoreboardObjectiveName = scoreboardDisplayName;
         
         AddCommand($"scoreboard objectives add {_scoreboardObjectiveName} dummy");
         AddCommand($"scoreboard objectives setdisplay sidebar {_scoreboardObjectiveName}");
