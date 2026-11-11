@@ -30,6 +30,11 @@ public class ScoreboardGenerator : CommandGenerator
         AddCommand($"scoreboard objectives modify {_scoreboardObjectiveName} numberformat blank");
     }
 
+    /// <summary>
+    /// Adds a scoreboard text line on the sidebar
+    /// </summary>
+    /// <param name="text">Text to display</param>
+    /// <param name="color">Color of the text</param>
     public void AddTextLine(string text, string color = "white")
     {
         AddCommand($"scoreboard players display name {GetNextId()} {_scoreboardObjectiveName} " +
