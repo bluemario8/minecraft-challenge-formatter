@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using TextCopy;
 using MultiCommandGenerator;
 
@@ -6,10 +8,34 @@ namespace HardcoreChallengeFormatter;
 
 internal static class Program
 {
+    public class ChallengeData
+    {
+        public string? Challenge { get; set; }
+        public string? Color { get; set; }
+    }
+
+    public class ChallengeList
+    {
+        public List<ChallengeData>? Challenges { get; set; }
+    }
+    
     private static void Main(string[] args)
     {
         // CommandGeneratorTest();
-        ScoreboardGeneratorTest();
+        // ScoreboardGeneratorTest();
+        string json =
+            """[{"challenge":"Hardcore","color":""},{"challenge":"No Shield","color":""}]""";
+        var options = new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+        List<ChallengeData>? obj = JsonSerializer.Deserialize<List<ChallengeData>>(json, options);
+        
+        Console.WriteLine(obj);
+        foreach (var challengeData in obj)
+        {
+            Console.WriteLine(challengeData.Challenge + " " + challengeData.Color);
+        }
     }
 
     private static void ScoreboardGeneratorTest()

@@ -2,30 +2,34 @@
     ViewData["Title"] = "Home Page";
 }
 
+@section Scripts {
+    <script src="~/js/Home/index.js"></script>
+}
+
+
 <div>
-    <form id="challenge-generator" asp-action="GenerateCommand">
+    <div id="command-parameters">
         <div>
             <label for="challenge">Challenge Name</label>
-            <input name="challenge">
+            <input class="challenge-input">
             <label for="color">Color</label>
-            <input name="color">
+            <input class="color-input">
         </div>
 
         <div>
             <label for="challenge">Challenge Name</label>
-            <input name="challenge">
+            <input class="challenge-input">
             <label for="color">Color</label>
-            <input name="color"></input>
+            <input class="color-input">
         </div>
-        
-        <input type="submit" value="Generate">
-    </form>
+    </div>
     
+    <button onclick="fetchCommand(commandParametersElem)">Generate Command</button>
+
     <div class="border border-black border-5">
         <h3>Output</h3>
-        
+
         <p id="command-result">
-            @ViewBag.Command
         </p>
     </div>
 </div>

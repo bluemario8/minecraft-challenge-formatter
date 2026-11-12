@@ -1,6 +1,9 @@
 using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
 using ChallengeCommandGeneratorApp.Models;
+using ChallengeCommandGeneratorApp.Models.Home;
 using MultiCommandGenerator;
 
 namespace ChallengeCommandGeneratorApp.Controllers;
@@ -12,25 +15,33 @@ public class HomeController : Controller
         return View();
     }
 
-    [HttpPost]
-    public IActionResult GenerateCommand()
+    public IActionResult GenerateCommand([FromBody] JsonElement data)
     {
-        var form = Request.Form;
-        int challenges = form["challenge"].Count;
-        // Console.WriteLine(challenges);
-        // Console.WriteLine(Request.Form["challenge"]);
+        var options = new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+        List<ChallengeData>? challengeList = JsonSerializer.Deserialize<List<ChallengeData>>(data.ToString(), options);
         
+        Console.WriteLine(challengeList);
+        string output = "";
+        foreach (var challengeData in challengeList)
+        {
+            output += challengeData.Challenge + " " + challengeData.Color + "\n";
+        }
+        
+        // return Content(output);
+       
         var sg = new ScoreboardGenerator();
 
-        for (int i = 0; i < challenges; i++)
+        foreach (ChallengeData challenge in challengeList)
         {
-            sg.AddTextLine(text: form["challenge"][i] ?? "default", color: form["color"][i] ?? "white");
-            // Console.WriteLine("Added command!");
+            sg.AddTextLine(text: challenge.Challenge ?? "default", color: challenge.Color == "" ? "white" : challenge.Color);
         }
 
-        ViewBag.Command = sg.GenerateCommand();
+        string command = sg.GenerateCommand();
 
-        return View("Index");
+        return Content(command);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
