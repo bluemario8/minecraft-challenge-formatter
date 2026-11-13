@@ -1,3 +1,8 @@
+@font-face {
+  font-family: Minecraft;
+  src: url("../fonts/minecraft-seven-classic.otf.woff2");
+}
+
 html {
   font-size: 14px;
 }

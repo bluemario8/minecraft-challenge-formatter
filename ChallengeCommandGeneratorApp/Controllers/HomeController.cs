@@ -17,29 +17,26 @@ public class HomeController : Controller
 
     public IActionResult GenerateCommand([FromBody] JsonElement data)
     {
+        // Converts JSON "data" to a list of ChallengeData
         var options = new JsonSerializerOptions
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase
         };
         List<ChallengeData>? challengeList = JsonSerializer.Deserialize<List<ChallengeData>>(data.ToString(), options);
         
-        Console.WriteLine(challengeList);
-        string output = "";
-        foreach (var challengeData in challengeList)
-        {
-            output += challengeData.Challenge + " " + challengeData.Color + "\n";
-        }
-        
-        // return Content(output);
        
+        // Initialize and populate ScoreboardGenerator
         var sg = new ScoreboardGenerator();
-
         foreach (ChallengeData challenge in challengeList)
         {
-            sg.AddTextLine(text: challenge.Challenge ?? "default", color: challenge.Color == "" ? "white" : challenge.Color);
+            sg.AddTextLine(
+                text:  challenge.Challenge ?? "default", 
+                color: String.IsNullOrWhiteSpace(challenge.Color) ? "white" : challenge.Color);
         }
 
         string command = sg.GenerateCommand();
+        
+        Thread.Sleep(500); // Artificial delay
 
         return Content(command);
     }

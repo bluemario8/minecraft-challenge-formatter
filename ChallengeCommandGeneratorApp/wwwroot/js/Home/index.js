@@ -1,5 +1,7 @@
 let commandParametersElem = document.getElementById("command-parameters");
 let commandResultElem = document.getElementById("command-result");
+let fetchCommandButtonElem = document.getElementById("fetch-command-btn");
+
 function fetchCommand(parameterElem) {
     let postData = [];
     
@@ -12,16 +14,24 @@ function fetchCommand(parameterElem) {
         postData.push( {challenge: challengeInputs[i].value, color: colorInputs[i].value} );
     }
     
-    console.log(postData);
-    
     $.ajax({
         type: "POST",
         url: "Home/GenerateCommand",
         data: JSON.stringify(postData),
         contentType: "application/json; charset=UTF-8",
         dataType: "text",
+        beforeSend: function () {
+            // Loading...   
+            commandResultElem.innerHTML = "Loading . . .";
+            // hide button while loading
+            fetchCommandButtonElem.disabled = true;
+        },
         success: function (response) {
             commandResultElem.innerHTML = response; 
+        },
+        complete: function () {
+            // Something after data is sent (like hiding loading icon)   
+            fetchCommandButtonElem.disabled = false;
         },
         error: function (jqXHR, textStatus, errorThrown) { 
             console.log("Error: " + errorThrown);

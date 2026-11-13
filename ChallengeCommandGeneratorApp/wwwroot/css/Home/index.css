@@ -1,0 +1,16 @@
+.minecraft-font {
+    font-family: Minecraft, sans-serif;
+}
+
+.description {
+    font-size: 15px;
+}
+
+.challenge-parameter-card {
+    padding: .5rem;
+}
+
+#command-result {
+    font-size: 75%;
+    letter-spacing: 0.03em;
+}
