@@ -20,6 +20,7 @@ function fetchCommand(parameterElem) {
         data: JSON.stringify(postData),
         contentType: "application/json; charset=UTF-8",
         dataType: "text",
+        timeout: 5000,
         beforeSend: function () {
             // Loading...   
             commandResultElem.innerHTML = "Loading . . .";
@@ -33,7 +34,12 @@ function fetchCommand(parameterElem) {
             // Something after data is sent (like hiding loading icon)   
             fetchCommandButtonElem.disabled = false;
         },
-        error: function (jqXHR, textStatus, errorThrown) { 
+        error: function (jqXHR, textStatus, errorThrown) {
+            if (errorThrown == "timeout")
+                commandResultElem.innerHTML = "Error: Timed out";
+            else
+                commandResultElem.innerHTML = "An Error Occurred. Please try again later";
+            
             console.log("Error: " + errorThrown);
             console.log("HTTP Status: " + jqXHR.status + "; Error Text: " + jqXHR.responseText); // Display error message 
         } 

@@ -1,3 +1,12 @@
+:root {
+  --bs-body-color: #F0F0F0;
+  --bs-body-bg: #1A1A1A;
+  --bs-secondary-bg: #2a2a2a;
+  --bs-tertiary-bg: #822659;
+  --button-color: hsl(127 16% 29%);
+  --button-hover-color: hsl(127 20% 23%);
+}
+
 @font-face {
   font-family: Minecraft;
   src: url("../fonts/minecraft-seven-classic.otf.woff2");
@@ -34,3 +43,16 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.card {
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-body-color);
+}
+
+.flex {
+  display: flex;
+}
+
+/*.align-content-center {*/
+/*  align-content: center;*/
+/*}*/

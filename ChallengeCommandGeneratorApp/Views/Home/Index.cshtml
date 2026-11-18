@@ -11,26 +11,37 @@
 
 
 <h2 class="minecraft-font mt-4 mb-4">Challenge Command Generator</h2>
-<p class="description">A simple Minecraft challenge generator that creates a single command to enter into a command block to generate a scoreboard with these values on the sidebar</p>
-
+<p class="description">A simple Minecraft challenge generator that creates a single command to enter into a 
+    command block to generate a scoreboard with these values on the sidebar. 
+    Inspired by <a href="https://mcstacker.net/" title="MCStacker.net">MCStacker</a>.</p>
 
 <div class="card mb-3">
     <div id="command-parameters" class="card-body">
+        <div class="flex align-content-center mb-4">
+            <h2 class="">Challenges</h2>
+            <a class="button button-big" title="Add Challenge">+</a>
+        </div>
+
+        @* Challenge Card List *@
         <div class="flex card challenge-parameter-card">
-            <div class="flex">
-                <label class="col-sm-2" for="challenge">Challenge Name</label>
+            <div class="flex align-content-center">
+                <label class="col-sm-2 challenge-label" for="challenge">Challenge Name</label>
                 <input class="challenge-input">
+                <a class="button" title="Move Up">⤴</a>
             </div>
             <div class="flex">
-                <label class="col-sm-2" for="color">Color</label>
+                <label class="col-sm-2 challenge-label" for="color">Color</label>
                 <input class="color-input">
+                <a class="button" title="Move Down">⤵</a>
             </div>
         </div>
+
     </div>
 </div>
     
+@* Output *@
 <div class="border border-black border-5">
-    <button id="fetch-command-btn" onclick="fetchCommand(commandParametersElem)">Generate Command</button>
+    <button id="fetch-command-btn" title="Generate Command" onclick="fetchCommand(commandParametersElem)">Generate Command</button>
     <h3>Output</h3>
 
     <p id="command-result" class="minecraft-font">
