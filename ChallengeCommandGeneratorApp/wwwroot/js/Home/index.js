@@ -1,13 +1,22 @@
-let commandParametersElem = document.getElementById("command-parameters");
-let commandResultElem = document.getElementById("command-result");
-let fetchCommandButtonElem = document.getElementById("fetch-command-btn");
+// Constants
+const challengeCardList = document.getElementById("challenge-card-list");
+
+const commandParametersElem = document.getElementById("command-parameters");
+const commandResultElem = document.getElementById("command-result");
+const fetchCommandButtonElem = document.getElementById("fetch-command-btn");
+
+function addChallenge() {
+    const card = challengeCardList.children[ challengeCardList.children.length-1 ].cloneNode(true);
+    
+    challengeCardList.appendChild(card);
+}
 
 function fetchCommand(parameterElem) {
     let postData = [];
     
-    let challengeInputs = parameterElem.getElementsByClassName("challenge-input");
-    let colorInputs = parameterElem.getElementsByClassName("color-input");
-    let challengeCount = challengeInputs.length;
+    const challengeInputs = parameterElem.getElementsByClassName("challenge-input");
+    const colorInputs = parameterElem.getElementsByClassName("color-input");
+    const challengeCount = challengeInputs.length;
     
     // populate "postData"
     for (let i = 0; i < challengeCount; i++) {
