@@ -11,6 +11,32 @@ function addChallenge() {
     challengeCardList.appendChild(card);
 }
 
+function moveChallenge(buttonElem, direction) {
+    console.log(buttonElem);
+    const thisCard = buttonElem.parentElement.parentElement;
+    
+    if ((direction === 1 && thisCard.nextElementSibling === null) ||
+        (direction === -1 && thisCard.previousElementSibling === null) ||
+        (direction !== 1 && direction !== -1)) {
+        return; 
+    }
+    
+    // put the cards in order to make swapping them easier
+    let firstCard = null;
+    let nextCard = null;
+    
+    if (direction === 1) {
+        firstCard = thisCard;
+        nextCard = thisCard.nextElementSibling;
+    }
+    else {
+        firstCard = thisCard.previousElementSibling;
+        nextCard = thisCard;
+    }
+    
+    challengeCardList.insertBefore(nextCard, firstCard);
+}
+
 function fetchCommand(parameterElem) {
     let postData = [];
     
