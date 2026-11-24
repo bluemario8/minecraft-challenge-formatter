@@ -5,8 +5,33 @@ const commandParametersElem = document.getElementById("command-parameters");
 const commandResultElem = document.getElementById("command-result");
 const fetchCommandButtonElem = document.getElementById("fetch-command-btn");
 
+const minecraftColors = [
+    "white", "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", 
+    "gold", "gray", "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow"];
+
+window.onload = function () {
+    // Add all the Minecraft colors on page load
+    populateColors();
+}
+
+function populateColors() {
+    for (let color of minecraftColors) {
+        let opt = document.createElement("option");
+        opt.value = color;
+        opt.innerHTML = color;
+        
+        for (let colorInput of document.getElementsByClassName("color-input")) {
+            colorInput.append(opt);
+        }
+    }
+}
+
 function addChallenge() {
-    const card = challengeCardList.children[ challengeCardList.children.length-1 ].cloneNode(true);
+    const original = challengeCardList.children[ challengeCardList.children.length-1 ];
+    const originalColorIndex = original.getElementsByClassName("color-input")[0].selectedIndex;
+    
+    const card = original.cloneNode(true);
+    card.getElementsByClassName("color-input")[0].selectedIndex = originalColorIndex;
     
     challengeCardList.appendChild(card);
 }

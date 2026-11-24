@@ -7,6 +7,7 @@
 }
 
 .button {
+    display: block;
     font-size: .7rem;
     font-family: Minecraft, sans-serif;
     font-weight: bold;
@@ -40,15 +41,30 @@
     padding: 3px 3px;
 }
 
+#challenge-card-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .challenge-parameter-card {
+    background-color: var(--bs-body-bg);
+    margin-top: .5rem;
     padding: .5rem;
+    /*padding-right: 2rem;*/
 }
 
 .challenge-label {
-    align-self: center;
 }
 
 .challenge-input, .color-input {
+    font-size: 14px;
+    margin-left: 4px;
+    
+    color: var(--bs-body-color);
+    background-color: var(--bs-tertiary-bg);
+    
+    border: 1px solid var(--bs-body-color);
 }
 
 #command-result {
