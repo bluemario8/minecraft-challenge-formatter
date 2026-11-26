@@ -20,7 +20,7 @@
         <div class="flex align-content-center mb-4">
             <h2 class="">Challenges</h2>
             @* Add Challenge Button *@
-            <a class="button button-big" onclick="addChallenge()" title="Add Challenge">+</a> 
+            <a class="button button-big" onclick="addChallenge()" title="Add challenge">+</a> 
         </div>
 
         @* Challenge Card List *@
@@ -29,7 +29,7 @@
                 <tr>
                     <td><label class="challenge-label" for="challenge">Challenge Name</label></td>
                     <td><input class="challenge-input"></td>
-                    <td><a class="button" onclick="moveChallenge(this, -1)" title="Move Up">⤴</a></td>
+                    <td><a class="button" onclick="moveChallenge(this, -1)" title="Move up">⤴</a></td>
                 </tr>
                 <tr>
                     <td><label class="challenge-label" for="color">Color</label></td>
@@ -37,7 +37,7 @@
                         <select class="color-input">
                         </select>
                     </td>
-                    <td><a class="button" onclick="moveChallenge(this, 1)" title="Move Down">⤵</a></td>
+                    <td><a class="button" onclick="moveChallenge(this, 1)" title="Move down">⤵</a></td>
                 </tr>
             </table>
         </div>
@@ -45,10 +45,13 @@
 </div>
     
 @* Output *@
-<div class="border border-black border-5">
-    <button id="fetch-command-btn" title="Generate Command" onclick="fetchCommand(commandParametersElem)">Generate Command</button>
-    <h3>Output</h3>
+<div id="output-div">
+    <div class="output-header">
+        <span>Command Output</span>
+        <button id="fetch-command-btn" class="button output-btn" title="Generate command"
+                onclick="fetchCommand(commandParametersElem)">Generate Command</button>
+        <button id="copy-btn" class="button output-btn" title="Copy to clipboard">Copy</button>
+    </div>
 
-    <p id="command-result" class="minecraft-font">
-    </p>
+    <textarea id="command-result" class="minecraft-font"></textarea>
 </div>

@@ -1,3 +1,22 @@
+@media screen and (max-width: 1200px) {
+    #output-div {
+        width: 100%;
+    }
+}
+@media screen and (min-width: 1201px) {
+    #output-div {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 500px;
+    }
+
+    .description {
+        margin-right: 450px;
+    }
+}
+
+
 .minecraft-font {
     font-family: Minecraft, sans-serif;
 }
@@ -54,9 +73,6 @@
     /*padding-right: 2rem;*/
 }
 
-.challenge-label {
-}
-
 .challenge-input, .color-input {
     font-size: 14px;
     margin-left: 4px;
@@ -67,7 +83,32 @@
     border: 1px solid var(--bs-body-color);
 }
 
+/* --- OUTPUT START --- */
+
+/* Media Query above modifying this */
+#output-div {
+    padding: 2px;
+    border: 1px solid var(--bs-body-color);
+    background-color: var(--bs-secondary-bg);
+}
+
+.output-header {
+    display: flex;
+}
+
 #command-result {
-    font-size: 75%;
+    min-height: 300px;
+    width: 100%;
+    resize: none;
+    field-sizing: content;
+    
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    
+    border: none;
+    
+    font-size: .65rem;
     letter-spacing: 0.03em;
 }
+
+/* --- OUTPUT END --- */

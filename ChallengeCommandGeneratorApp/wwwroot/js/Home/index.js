@@ -14,6 +14,10 @@ window.onload = function () {
     populateColors();
 }
 
+document.getElementById("copy-btn").addEventListener("click", function (event) {
+    copyToClipboard(commandResultElem.value);  
+});
+
 function populateColors() {
     for (let color of minecraftColors) {
         let opt = document.createElement("option");
@@ -31,6 +35,7 @@ function addChallenge() {
     const originalColorIndex = original.getElementsByClassName("color-input")[0].selectedIndex;
     
     const card = original.cloneNode(true);
+    card.getElementsByClassName("challenge-input")[0].value = "";
     card.getElementsByClassName("color-input")[0].selectedIndex = originalColorIndex;
     
     challengeCardList.appendChild(card);
@@ -62,6 +67,33 @@ function moveChallenge(buttonElem, direction) {
     challengeCardList.insertBefore(nextCard, firstCard);
 }
 
+function copyToClipboard(text) {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+    }
+    else {
+        let textArea = document.createElement("textarea");
+        textArea.value = text;
+        
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+        } catch (error) {
+            console.log("Copy error: " + error);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+    
+}
+
 function fetchCommand(parameterElem) {
     let postData = [];
     
@@ -83,12 +115,12 @@ function fetchCommand(parameterElem) {
         timeout: 5000,
         beforeSend: function () {
             // Loading...   
-            commandResultElem.innerHTML = "Loading . . .";
+            commandResultElem.value = "Loading . . .";
             // hide button while loading
             fetchCommandButtonElem.disabled = true;
         },
         success: function (response) {
-            commandResultElem.innerHTML = response; 
+            commandResultElem.value = response; 
         },
         complete: function () {
             // Something after data is sent (like hiding loading icon)   
@@ -96,9 +128,9 @@ function fetchCommand(parameterElem) {
         },
         error: function (jqXHR, textStatus, errorThrown) {
             if (errorThrown == "timeout")
-                commandResultElem.innerHTML = "Error: Timed out";
+                commandResultElem.value = "Error: Timed out";
             else
-                commandResultElem.innerHTML = "An Error Occurred. Please try again later";
+                commandResultElem.value = "An Error Occurred. Please try again later";
             
             console.log("Error: " + errorThrown);
             console.log("HTTP Status: " + jqXHR.status + "; Error Text: " + jqXHR.responseText); // Display error message 
