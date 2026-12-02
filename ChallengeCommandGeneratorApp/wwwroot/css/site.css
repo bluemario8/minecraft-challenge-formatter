@@ -5,6 +5,7 @@
   --bs-tertiary-bg: #232323;
   --button-color: hsl(127 16% 29%);
   --button-hover-color: hsl(127 20% 23%);
+  --error-color: #ff3838;
 }
 
 @font-face {

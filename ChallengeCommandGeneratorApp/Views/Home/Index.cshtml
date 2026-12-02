@@ -27,11 +27,13 @@
         <div id="challenge-card-list">
             <table class="card challenge-parameter-card">
                 <tr>
+                    <td><a class="button delete-btn disabled-btn" onclick="deleteChallenge(this, 1)" title="Delete">X</a></td>
                     <td><label class="challenge-label" for="challenge">Challenge Name</label></td>
                     <td><input class="challenge-input"></td>
                     <td><a class="button" onclick="moveChallenge(this, -1)" title="Move up">⤴</a></td>
                 </tr>
                 <tr>
+                    <td></td>
                     <td><label class="challenge-label" for="color">Color</label></td>
                     <td>
                         <select class="color-input">

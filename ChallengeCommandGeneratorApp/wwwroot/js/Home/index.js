@@ -14,6 +14,10 @@ window.onload = function () {
     populateColors();
 }
 
+challengeCardList.addEventListener("change", function (event) {
+    console.log("card list changed");
+})
+
 document.getElementById("copy-btn").addEventListener("click", function (event) {
     copyToClipboard(commandResultElem.value);  
 });
@@ -31,6 +35,10 @@ function populateColors() {
 }
 
 function addChallenge() {
+    // remove disabled-btn from the delete button
+    challengeCardList.children[0].getElementsByClassName("delete-btn")[0]
+        .classList.remove("disabled-btn");
+    
     const original = challengeCardList.children[ challengeCardList.children.length-1 ];
     const originalColorIndex = original.getElementsByClassName("color-input")[0].selectedIndex;
     
@@ -39,11 +47,11 @@ function addChallenge() {
     card.getElementsByClassName("color-input")[0].selectedIndex = originalColorIndex;
     
     challengeCardList.appendChild(card);
+
 }
 
 function moveChallenge(buttonElem, direction) {
-    console.log(buttonElem);
-    const thisCard = buttonElem.parentElement.parentElement;
+    const thisCard = buttonElem.parentElement.parentElement.parentElement.parentElement;
     
     if ((direction === 1 && thisCard.nextElementSibling === null) ||
         (direction === -1 && thisCard.previousElementSibling === null) ||
@@ -65,6 +73,22 @@ function moveChallenge(buttonElem, direction) {
     }
     
     challengeCardList.insertBefore(nextCard, firstCard);
+}
+
+function deleteChallenge(buttonElem) {
+    // if there is only 1 element, do not delete it
+    if (challengeCardList.children.length <= 1) {
+        return;
+    }
+    
+    const thisCard = buttonElem.parentElement.parentElement.parentElement.parentElement;
+    
+    thisCard.remove();
+    
+    if (challengeCardList.children.length == 1) {
+        challengeCardList.children[0].getElementsByClassName("delete-btn")[0]
+            .classList.add("disabled-btn");
+    }
 }
 
 function copyToClipboard(text) {
