@@ -34,7 +34,6 @@
     align-self: center;
     
     margin: 2px;
-    margin-left: 8px;
     padding: 3px 2px;
     
     color: var(--bs-body-color);
@@ -60,6 +59,10 @@
     padding: 3px 3px;
 }
 
+.move-btn {
+    margin-right: 4px;
+}
+
 .disabled-btn {
     filter: grayscale(100%);
     cursor: not-allowed;
@@ -72,18 +75,31 @@
 }
 
 .challenge-parameter-card {
+    position: relative;
     background-color: var(--bs-body-bg);
     margin-top: .5rem;
-    padding: .5rem;
+    padding: .5rem 2rem .5rem 1rem;
     /*padding-right: 2rem;*/
+}
+
+.delete-btn-td {
+    position: absolute;
+    right: 0;
+    top: 0;
 }
 
 .delete-btn {
     font-family: sans-serif;
-    font-size: .9rem;
+    font-size: 12px;
     color: var(--error-color);
-    margin-left: 2px;
-    padding: 1px 1px;
+    background-color: transparent;
+    border-radius: 100%;
+    margin-left: 0px;
+    padding: 3px;
+}
+
+.delete-btn svg {
+    display: block;
 }
 
 .challenge-input, .color-input {

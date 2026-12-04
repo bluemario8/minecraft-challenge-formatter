@@ -27,19 +27,25 @@
         <div id="challenge-card-list">
             <table class="card challenge-parameter-card">
                 <tr>
-                    <td><a class="button delete-btn disabled-btn" onclick="deleteChallenge(this, 1)" title="Delete">X</a></td>
+                    <td><a class="button move-btn" onclick="moveChallenge(this, -1)" title="Move up">⤴</a></td>
                     <td><label class="challenge-label" for="challenge">Challenge Name</label></td>
                     <td><input class="challenge-input"></td>
-                    <td><a class="button" onclick="moveChallenge(this, -1)" title="Move up">⤴</a></td>
+                    <td class="delete-btn-td">
+                        <a class="button delete-btn disabled-btn" onclick="deleteChallenge(this, 1)" title="Delete">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
+                                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+                            </svg>
+                        </a>
+                    </td>
                 </tr>
                 <tr>
-                    <td></td>
+                    <td><a class="button move-btn" onclick="moveChallenge(this, 1)" title="Move down">⤵</a></td>
                     <td><label class="challenge-label" for="color">Color</label></td>
                     <td>
                         <select class="color-input">
                         </select>
                     </td>
-                    <td><a class="button" onclick="moveChallenge(this, 1)" title="Move down">⤵</a></td>
+                    <td></td>
                 </tr>
             </table>
         </div>
