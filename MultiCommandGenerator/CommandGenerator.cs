@@ -24,8 +24,8 @@ public class CommandGenerator
     public string GenerateCommand()
     {
         StringBuilder result = new StringBuilder(
-            "summon falling_block ~ ~1 ~ {Time:1,BlockState:{Name:redstone_block},Passengers:[" +
-            "{id:falling_block,Time:1,BlockState:{Name:activator_rail},Passengers:[" +
+            "summon falling_block ~ ~1 ~ {Time:1,BlockState:{id:redstone_block},Passengers:[" +
+            "{id:falling_block,Time:1,BlockState:{id:activator_rail},Passengers:[" +
             "{id:command_block_minecart,Command:'gamerule commandBlockOutput false'},"
             );
         
