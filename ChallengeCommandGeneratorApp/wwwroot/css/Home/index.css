@@ -42,6 +42,7 @@
     border-radius: .5rem;
     
     cursor: pointer;
+    transition: 0.3s;
 
     user-select: none;
     -moz-user-select: none;
@@ -116,13 +117,38 @@
 
 /* Media Query above modifying this */
 #output-div {
-    padding: 2px;
+    /*padding: 2px;*/
     border: 1px solid var(--bs-body-color);
     background-color: var(--bs-secondary-bg);
 }
 
 .output-header {
+    padding: 2px 2px 0;
     display: flex;
+    border-bottom: 2px solid var(--bs-body-color);
+}
+
+.output-panel-list {
+    min-height: 300px;
+    margin: 2px;
+}
+
+.tab {
+    margin-bottom: 0;
+    padding: 6px;
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: var(--bs-body-bg);
+}
+
+.tab-selected {
+    background-color: var(--button-color);
+}
+
+.command-result-header {
+    display: flex;
+    padding: 4px 2px;
 }
 
 #command-result {

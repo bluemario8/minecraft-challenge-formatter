@@ -55,11 +55,22 @@
 @* Output *@
 <div id="output-div">
     <div class="output-header">
-        <span>Command Output</span>
-        <button id="fetch-command-btn" class="button output-btn" title="Generate command"
-                onclick="fetchCommand(commandParametersElem)">Generate Command</button>
-        <button id="copy-btn" class="button output-btn" title="Copy to clipboard">Copy</button>
+        <button class="button tab tab-selected" title="Command Output Tab">Command Output</button>
+        <button class="button tab" title="Scoreboard Visualizer Tab">Scoreboard Visualizer</button>
     </div>
 
-    <textarea id="command-result" class="minecraft-font"></textarea>
+    <div class="output-panel-list">
+        <div id="command-output-div">
+            <div class="command-result-header">
+                <button id="fetch-command-btn" class="button output-btn" title="Generate command"
+                        onclick="fetchCommand(commandParametersElem)">Generate Command</button>
+                <button id="copy-btn" class="button output-btn" title="Copy to clipboard">Copy</button>
+            </div>
+            <textarea id="command-result" class="minecraft-font" autocomplete="off"></textarea>
+        </div>
+        
+        <div id="command-visualizer-div" hidden>
+            
+        </div>
+    </div>
 </div>

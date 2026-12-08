@@ -26,7 +26,7 @@ public class HomeController : Controller
         
        
         // Initialize and populate ScoreboardGenerator
-        var sg = new ScoreboardGenerator();
+        var sg = new ScoreboardGenerator("Challenges");
         foreach (ChallengeData challenge in challengeList)
         {
             sg.AddTextLine(
