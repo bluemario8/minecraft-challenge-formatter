@@ -5,7 +5,6 @@ const commandParametersElem = document.getElementById("command-parameters");
 const commandResultElem = document.getElementById("command-result");
 const fetchCommandButtonElem = document.getElementById("fetch-command-btn");
 const outputPanelListElem = document.getElementsByClassName("output-panel-list")[0];
-const outputPanelChildrenLength = outputPanelListElem.children.length;
 
 const minecraftColors = [
     "white", "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", 
@@ -23,13 +22,22 @@ window.onload = function () {
         copyToClipboard(commandResultElem.value);
     });
     
+    // Output box tabs 
     let tabs = document.getElementsByClassName("output-header")[0].children;
     for (let i = 0; i < tabs.length; i++) {
         tabs[i].addEventListener("click", function (event) {
-            let index = i;
-            for (let j = 0; j < outputPanelChildrenLength; j++) {
-                let currentElem = outputPanelListElem.children[j];
-                currentElem.hidden = j !== index;
+            for (let j = 0; j < tabs.length; j++) {
+                let currentPanel = outputPanelListElem.children[j];
+
+                // hide all panels but the one that corresponds with the tab
+                if (j === i) {
+                    currentPanel.hidden = false;
+                    tabs[j].classList.add("tab-selected");
+                }
+                else {
+                    currentPanel.hidden = true;
+                    tabs[j].classList.remove("tab-selected");
+                }
             }
         });
     }
