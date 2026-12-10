@@ -55,8 +55,9 @@
 @* Output *@
 <div id="output-div">
     <div class="output-header">
-        <button class="button tab tab-selected" title="Command Output Tab">Command Output</button>
-        <button class="button tab" title="Scoreboard Visualizer Tab">Scoreboard Visualizer</button>
+        <button id="command-output-tab" class="button tab active" title="Command Output Tab">Command Output</button>
+        <button id="scoreboard-visualizer-tab" class="button tab" onclick="updateScoreboardVisualizer()" 
+                title="Scoreboard Visualizer Tab">Scoreboard Visualizer</button>
     </div>
 
     <div class="output-panel-list">
@@ -70,7 +71,9 @@
         </div>
         
         <div id="command-visualizer-div" hidden>
-            
+            <div id="command-visualizer">
+                
+            </div>
         </div>
     </div>
 </div>

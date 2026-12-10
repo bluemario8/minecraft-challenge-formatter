@@ -1,10 +1,12 @@
 // Constants
-const challengeCardList = document.getElementById("challenge-card-list");
+const challengeCardListElem = document.getElementById("challenge-card-list");
 
 const commandParametersElem = document.getElementById("command-parameters");
 const commandResultElem = document.getElementById("command-result");
-const fetchCommandButtonElem = document.getElementById("fetch-command-btn");
+const fetchCommandBtnElem = document.getElementById("fetch-command-btn");
 const outputPanelListElem = document.getElementsByClassName("output-panel-list")[0];
+const scoreboardVisualizerTabElem = document.getElementById("scoreboard-visualizer-tab");
+const commandVisualizerElem = document.getElementById("command-visualizer");
 
 const minecraftColors = [
     "white", "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", 
@@ -13,13 +15,16 @@ const minecraftColors = [
 window.onload = function () {
     // Add all the Minecraft colors on page load
     populateColors();
-    
-    challengeCardList.addEventListener("change", function (event) {
-        console.log("card list changed");
-    })
 
     document.getElementById("copy-btn").addEventListener("click", function (event) {
         copyToClipboard(commandResultElem.value);
+    });
+
+    challengeCardListElem.addEventListener("change", function (event) {
+        console.log("card list changed");
+        if (scoreboardVisualizerTabElem.classList.contains("active")) {
+            updateScoreboardVisualizer();
+        }
     });
     
     // Output box tabs 
@@ -32,11 +37,11 @@ window.onload = function () {
                 // hide all panels but the one that corresponds with the tab
                 if (j === i) {
                     currentPanel.hidden = false;
-                    tabs[j].classList.add("tab-selected");
+                    tabs[j].classList.add("active");
                 }
                 else {
                     currentPanel.hidden = true;
-                    tabs[j].classList.remove("tab-selected");
+                    tabs[j].classList.remove("active");
                 }
             }
         });
@@ -57,17 +62,17 @@ function populateColors() {
 
 function addChallenge() {
     // remove disabled-btn from the delete button
-    challengeCardList.children[0].getElementsByClassName("delete-btn")[0]
+    challengeCardListElem.children[0].getElementsByClassName("delete-btn")[0]
         .classList.remove("disabled-btn");
     
-    const original = challengeCardList.children[ challengeCardList.children.length-1 ];
+    const original = challengeCardListElem.children[ challengeCardListElem.children.length-1 ];
     const originalColorIndex = original.getElementsByClassName("color-input")[0].selectedIndex;
     
     const card = original.cloneNode(true);
     card.getElementsByClassName("challenge-input")[0].value = "";
     card.getElementsByClassName("color-input")[0].selectedIndex = originalColorIndex;
     
-    challengeCardList.appendChild(card);
+    challengeCardListElem.appendChild(card);
 
 }
 
@@ -93,12 +98,12 @@ function moveChallenge(buttonElem, direction) {
         nextCard = thisCard;
     }
     
-    challengeCardList.insertBefore(nextCard, firstCard);
+    challengeCardListElem.insertBefore(nextCard, firstCard);
 }
 
 function deleteChallenge(buttonElem) {
     // if there is only 1 element, do not delete it
-    if (challengeCardList.children.length <= 1) {
+    if (challengeCardListElem.children.length <= 1) {
         return;
     }
     
@@ -106,8 +111,8 @@ function deleteChallenge(buttonElem) {
     
     thisCard.remove();
     
-    if (challengeCardList.children.length == 1) {
-        challengeCardList.children[0].getElementsByClassName("delete-btn")[0]
+    if (challengeCardListElem.children.length == 1) {
+        challengeCardListElem.children[0].getElementsByClassName("delete-btn")[0]
             .classList.add("disabled-btn");
     }
 }
@@ -162,17 +167,17 @@ function fetchCommand(parameterElem) {
             // Loading...   
             commandResultElem.value = "Loading . . .";
             // hide button while loading
-            fetchCommandButtonElem.disabled = true;
+            fetchCommandBtnElem.disabled = true;
         },
         success: function (response) {
             commandResultElem.value = response; 
         },
         complete: function () {
             // Something after data is sent (like hiding loading icon)   
-            fetchCommandButtonElem.disabled = false;
+            fetchCommandBtnElem.disabled = false;
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            if (errorThrown == "timeout")
+            if (errorThrown === "timeout")
                 commandResultElem.value = "Error: Timed out";
             else
                 commandResultElem.value = "An Error Occurred. Please try again later";
@@ -181,4 +186,16 @@ function fetchCommand(parameterElem) {
             console.log("HTTP Status: " + jqXHR.status + "; Error Text: " + jqXHR.responseText); // Display error message 
         } 
     });
+}
+
+function updateScoreboardVisualizer() {
+    let scoreboardHtml = "<p>Challenge</p>";
+    
+    for (const challengeCard of challengeCardListElem.children) {
+        let p = document.createElement("p");
+        p.innerHTML = challengeCard.getElementsByClassName("challenge-input")[0].value;
+        scoreboardHtml += p.outerHTML;
+    }
+    
+    commandVisualizerElem.innerHTML = scoreboardHtml;
 }
