@@ -201,7 +201,9 @@ function updateScoreboardVisualizer() {
     
     for (const challengeCard of challengeCardListElem.children) {
         let p = document.createElement("p");
-        p.innerHTML = challengeCard.getElementsByClassName("challenge-input")[0].value;
+        p.textContent = challengeCard.getElementsByClassName("challenge-input")[0].value;
+        let color = challengeCard.getElementsByClassName("color-input")[0].value.replace("_", "-");
+        p.style.setProperty(`color`, `var(--minecraft-${color}`);
         scoreboardHtml += p.outerHTML;
     }
     

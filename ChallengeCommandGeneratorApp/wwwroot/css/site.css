@@ -6,6 +6,22 @@
   --button-color: hsl(127 16% 29%);
   --button-hover-color: hsl(127 20% 23%);
   --error-color: #ff3838;
+  --minecraft-black: #000;
+  --minecraft-dark-blue: #00A;
+  --minecraft-dark-green: #0A0;
+  --minecraft-dark-aqua: #0AA;
+  --minecraft-dark-red: #A00;
+  --minecraft-dark-purple: #A0A;
+  --minecraft-gold: #FA0;
+  --minecraft-gray: #AAA;
+  --minecraft-dark-gray: #555;
+  --minecraft-blue: #55F;
+  --minecraft-green: #5F5;
+  --minecraft-aqua: #5FF;
+  --minecraft-red: #F55;
+  --minecraft-light-purple: #F5F;
+  --minecraft-yellow: #FF5;
+  --minecraft-white: #FFF;
 }
 
 @font-face {
