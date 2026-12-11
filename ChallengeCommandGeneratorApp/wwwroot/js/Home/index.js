@@ -1,12 +1,15 @@
 // Constants
 const challengeCardListElem = document.getElementById("challenge-card-list");
-
 const commandParametersElem = document.getElementById("command-parameters");
+
+const outputPanelListElem = document.getElementsByClassName("output-panel-list")[0];
+
 const commandResultElem = document.getElementById("command-result");
 const fetchCommandBtnElem = document.getElementById("fetch-command-btn");
-const outputPanelListElem = document.getElementsByClassName("output-panel-list")[0];
 const scoreboardVisualizerTabElem = document.getElementById("scoreboard-visualizer-tab");
 const commandVisualizerElem = document.getElementById("command-visualizer");
+
+const changeEvent = new Event('change');
 
 const minecraftColors = [
     "white", "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", 
@@ -73,7 +76,8 @@ function addChallenge() {
     card.getElementsByClassName("color-input")[0].selectedIndex = originalColorIndex;
     
     challengeCardListElem.appendChild(card);
-
+    // trigger onchange event to update scoreboard visualizer
+    challengeCardListElem.dispatchEvent(changeEvent);
 }
 
 function moveChallenge(buttonElem, direction) {
@@ -99,6 +103,8 @@ function moveChallenge(buttonElem, direction) {
     }
     
     challengeCardListElem.insertBefore(nextCard, firstCard);
+    // trigger onchange event to update scoreboard visualizer
+    challengeCardListElem.dispatchEvent(changeEvent);
 }
 
 function deleteChallenge(buttonElem) {
@@ -115,6 +121,8 @@ function deleteChallenge(buttonElem) {
         challengeCardListElem.children[0].getElementsByClassName("delete-btn")[0]
             .classList.add("disabled-btn");
     }
+    // trigger onchange event to update scoreboard visualizer
+    challengeCardListElem.dispatchEvent(changeEvent);
 }
 
 function copyToClipboard(text) {
