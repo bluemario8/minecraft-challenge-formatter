@@ -61,15 +61,18 @@
     </div>
 
     <div class="output-panel-list">
+        @* Output Panel *@
         <div id="command-output-div">
             <div class="command-result-header">
                 <button id="fetch-command-btn" class="button output-btn" title="Generate command"
                         onclick="fetchCommand(commandParametersElem)">Generate Command</button>
                 <button id="copy-btn" class="button output-btn" title="Copy to clipboard">Copy</button>
+                <p id="command-parameters-changed" class="minecraft-font medium-font-size align-self-center mb-0" hidden>Parameters Changed*</p>
             </div>
             <textarea id="command-result" class="minecraft-font" autocomplete="off"></textarea>
         </div>
         
+        @* Command Visualizer Panel *@ 
         <div id="command-visualizer-div" hidden>
             <div id="command-visualizer">
                 

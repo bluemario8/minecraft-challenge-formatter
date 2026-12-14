@@ -5,6 +5,7 @@ const commandParametersElem = document.getElementById("command-parameters");
 const outputPanelListElem = document.getElementsByClassName("output-panel-list")[0];
 
 const commandResultElem = document.getElementById("command-result");
+const commandParametersChangedElem = document.getElementById("command-parameters-changed");
 const fetchCommandBtnElem = document.getElementById("fetch-command-btn");
 const scoreboardVisualizerTabElem = document.getElementById("scoreboard-visualizer-tab");
 const commandVisualizerElem = document.getElementById("command-visualizer");
@@ -24,9 +25,12 @@ window.onload = function () {
     });
 
     challengeCardListElem.addEventListener("change", function (event) {
-        console.log("card list changed");
         if (scoreboardVisualizerTabElem.classList.contains("active")) {
             updateScoreboardVisualizer();
+        }
+        // unhide "Parameters Changed" hint
+        if (commandResultElem.value !== "") {
+            commandParametersChangedElem.hidden = false;
         }
     });
     
@@ -117,7 +121,7 @@ function deleteChallenge(buttonElem) {
     
     thisCard.remove();
     
-    if (challengeCardListElem.children.length == 1) {
+    if (challengeCardListElem.children.length === 1) {
         challengeCardListElem.children[0].getElementsByClassName("delete-btn")[0]
             .classList.add("disabled-btn");
     }
@@ -176,6 +180,8 @@ function fetchCommand(parameterElem) {
             commandResultElem.value = "Loading . . .";
             // hide button while loading
             fetchCommandBtnElem.disabled = true;
+            
+            commandParametersChangedElem.hidden = true;
         },
         success: function (response) {
             commandResultElem.value = response; 

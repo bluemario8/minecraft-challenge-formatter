@@ -21,6 +21,11 @@
     font-family: Minecraft, sans-serif;
 }
 
+.medium-font-size {
+    font-size: .7rem;
+    padding: 2px;
+}
+
 .description {
     font-size: 16px;
 }
